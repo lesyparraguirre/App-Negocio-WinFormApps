@@ -36,6 +36,7 @@ namespace NegocioFormsApp
 
             UsuarioNegocio negocio = new UsuarioNegocio();
 
+
             Usuario usuarioLog = negocio.Login(user, pass);
 
             if (usuarioLog != null)

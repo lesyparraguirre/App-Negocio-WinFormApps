@@ -18,5 +18,6 @@ namespace negocio
 
             return datosUsuario.Login(user.Trim(), pass);
         }
+        
     }
 }
