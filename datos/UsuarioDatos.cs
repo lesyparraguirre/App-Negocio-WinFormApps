@@ -12,21 +12,20 @@ namespace datos
 {
     public class UsuarioDatos
     {
-        public Usuario Login(string user, string pass)
+        public Usuario Login(string user)
         {
             AccesoDatos datos = new AccesoDatos();
 
             try
             {
                 datos.SetearConsulta(
-            @"SELECT u.Id, u.Nombre, u.IdRol, r.Descripcion
-              FROM Usuario u
-              INNER JOIN Rol r ON u.IdRol = r.Id
-              WHERE u.Nombre = @nombre
-              AND u.Contrasenia = @contrasenia");
+            @"SELECT u.Id, u.Nombre, u.Contrasenia, u.IdRol, r.Descripcion
+            FROM Usuario u
+            INNER JOIN Rol r ON u.IdRol = r.Id
+            WHERE u.Nombre = @nombre");
 
                 datos.SetearParametro("@nombre", user);
-                datos.SetearParametro("@contrasenia", pass);
+
 
                 datos.EjecutarLectura();
                 if (datos.Lector.Read())
@@ -35,6 +34,7 @@ namespace datos
 
                     usuario.Id = (int)datos.Lector["Id"];
                     usuario.Nombre = (string)datos.Lector["Nombre"];
+                    usuario.Contraseña = (string)datos.Lector["Contrasenia"];
 
                     usuario.Rol = new Rol();
                     usuario.Rol.Id = (int)datos.Lector["IdRol"];

@@ -15,9 +15,23 @@ namespace negocio
             }
 
             UsuarioDatos datosUsuario = new UsuarioDatos();
+            Usuario usuario = datosUsuario.Login(user.Trim());
 
-            return datosUsuario.Login(user.Trim(), pass);
+            if (usuario == null)
+            {
+                return null;
+            }
+
+            bool contraseñaCorrecta = SeguridadContraseña.VerificarContraseña(pass, usuario.Contraseña);
+
+            if (contraseñaCorrecta)
+            {
+                usuario.Contraseña = null;
+                return usuario;
+            }
+
+            return null;
         }
-        
+
     }
 }
